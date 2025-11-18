@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  rps_game:
+    # Build the image using the Dockerfile in the current directory
+    build: .
+    image: rps-game-cli:latest
+    container_name: rps_game_container
+    
+    # These two settings are CRITICAL for interactive command-line applications.
+    # They keep the standard input (stdin) open and allocate a pseudo-TTY (terminal), 
+    # allowing you to type moves during the game.
+    stdin_open: true 
+    tty: true      
+    
+    # Do not restart automatically; the game is meant to finish.
+    restart: "no"
